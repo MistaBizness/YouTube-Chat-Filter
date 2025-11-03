@@ -1,0 +1,36 @@
+{
+  "manifest_version": 2,
+  "name": "YT Chat Filter",
+  "version": "1.4",
+  "description": "Hides spam in YouTube live chat.",
+  "icons": { "48": "icon.png" },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.youtube.com/watch*",
+        "*://www.youtube.com/live_chat*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_end",
+      "all_frames": true
+    }
+  ],
+
+  "permissions": [
+    "storage"
+  ],
+
+  "optional_permissions": [
+    "*://*.youtube.com/*"
+  ],
+
+  "background": {
+    "scripts": ["background.js"]
+  },
+
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_title": "Enable Chat Filter"
+  }
+}

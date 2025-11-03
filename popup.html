@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { font-family: sans-serif; padding: 15px; width: 200px; text-align: center; }
+    button { padding: 10px; font-size: 16px; background: #ff0000; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #cc0000; }
+  </style>
+</head>
+<body>
+  <button id="enable">Enable on YouTube</button>
+  <script>
+    document.getElementById('enable').onclick = () => {
+      chrome.permissions.request({
+        origins: ['*://*.youtube.com/*']
+      }, (granted) => {
+        if (granted) {
+          alert('Chat filter enabled!');
+          window.close();
+        }
+      });
+    };
+  </script>
+</body>
+</html>
